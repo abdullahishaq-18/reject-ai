@@ -1,19 +1,30 @@
 "use client";
 
 import { useState } from "react";
+
+import Hero from "@/components/Hero";
+import ScenarioInput from "@/components/ScenarioInput";
+import ExcuseCard from "@/components/ExcuseCard";
+import Footer from "@/components/Footer";
+
 import api from "@/services/api";
 
 export default function Home() {
+
   const [scenario, setScenario] = useState("");
+
   const [loading, setLoading] = useState(false);
+
   const [result, setResult] = useState<any>(null);
 
   const generateExcuse = async () => {
+
     if (!scenario.trim()) return;
 
     setLoading(true);
 
     try {
+
       const response = await api.post(
         "/excuses/generate/",
         {
@@ -22,74 +33,82 @@ export default function Home() {
       );
 
       setResult(response.data);
+
     } catch (error) {
-      console.error(error);
+
+      console.log(error);
+
       alert("Something went wrong.");
+
     }
 
     setLoading(false);
   };
 
   return (
-    <main className="min-h-screen p-10 max-w-3xl mx-auto">
 
-      <h1 className="text-5xl font-bold mb-8">
-        ❌ Rejectify
-      </h1>
+    <main className="min-h-screen bg-black text-white">
 
-      <input
-        className="border w-full p-4 rounded-lg"
-        placeholder="What are you saying no to?"
-        value={scenario}
-        onChange={(e) => setScenario(e.target.value)}
-      />
+      <div className="max-w-5xl mx-auto p-10">
 
-      <button
-        className="mt-4 px-6 py-3 rounded-lg border"
-        onClick={generateExcuse}
-      >
-        {loading ? "Generating..." : "Generate Excuse"}
-      </button>
+        <Hero />
 
-      {result && (
+        <ScenarioInput
 
-        <div className="mt-10 space-y-6">
+          scenario={scenario}
 
-          <div>
+          setScenario={setScenario}
 
-            <h2 className="font-bold text-2xl">
-              Base Reason
-            </h2>
+          generateExcuse={generateExcuse}
 
-            <p>{result.base_reason}</p>
+          loading={loading}
+
+        />
+
+        {result && (
+
+          <div className="space-y-8">
+
+            <ExcuseCard
+
+              title="Base Reason"
+
+              text={result.base_reason}
+
+            />
+
+            {Object.entries(
+              result.responses
+            ).map(
+
+              ([key, value]) => (
+
+                <ExcuseCard
+
+                  key={key}
+
+                  title={key.replace(
+                    "_",
+                    " "
+                  )}
+
+                  text={value as string}
+
+                />
+
+              )
+
+            )}
 
           </div>
 
-          {Object.entries(result.responses).map(
-            ([key, value]) => (
+        )}
 
-              <div
-                key={key}
-                className="border p-4 rounded-lg"
-              >
+        <Footer />
 
-                <h3 className="font-bold capitalize">
-
-                  {key.replace("_", " ")}
-
-                </h3>
-
-                <p>{value as string}</p>
-
-              </div>
-
-            )
-          )}
-
-        </div>
-
-      )}
+      </div>
 
     </main>
+
   );
 }
