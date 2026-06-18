@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ❌ Rejectify
 
-## Getting Started
+An AI-powered excuse generator that helps users gracefully say "no" in multiple styles.
 
-First, run the development server:
+Users provide a scenario, and Rejectify combines No-as-a-Service and Gemini AI to generate contextual excuses in different tones.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Features
+
+* 🤖 Gemini AI integration
+* 🎲 No-as-a-Service integration
+* 🐍 Django REST API backend
+* ⚛️ Next.js frontend
+* 🎨 Modern responsive UI
+* 📋 Copy generated excuses
+
+## Tech Stack
+
+### Frontend
+
+* Next.js
+* TypeScript
+* TailwindCSS
+* Framer Motion
+
+### Backend
+
+* Django
+* Django REST Framework
+
+### AI
+
+* Gemini 2.5 Flash
+* No-as-a-Service API
+
+## Project Structure
+
+```text
+reject/
+
+backend/
+frontend/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run Backend
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cd backend
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+source venv/bin/activate
 
-## Learn More
+python manage.py runserver
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Run Frontend
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+cd frontend
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+npm run dev
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

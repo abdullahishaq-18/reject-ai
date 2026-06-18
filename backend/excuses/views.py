@@ -18,10 +18,33 @@ class GenerateExcuseView(APIView):
 
         reason = get_no_reason()
 
-        rewritten = rewrite_excuse(
-            scenario,
-            reason
-        )
+        try:
+
+            rewritten = rewrite_excuse(
+                scenario,
+                reason
+            )
+
+        except Exception:
+
+            rewritten = {
+
+                "professional":
+                "AI is temporarily unavailable.",
+
+                "funny":
+                "AI is taking a coffee break.",
+
+                "corporate":
+                "Please try again shortly.",
+
+                "student":
+                "The AI skipped class today.",
+
+                "passive_aggressive":
+                "Even the AI declined this request."
+
+            }
 
         return Response(
         {
